@@ -7,12 +7,14 @@ namespace LocalTests
 universe u
 variable {X Y : Scheme.{u}}
 
-set_option backward.isDefEq.respectTransparency false in
 lemma detect {f g : X ⟶ Y}
     (h : ∀ x : X, X.fromSpecStalk x ≫ f = X.fromSpecStalk x ≫ g) : f = g := by
   have hb (x : X) : f x = g x := by
-    simpa only [Scheme.Hom.comp_apply, Scheme.fromSpecStalk_closedPoint] using
-      congrArg (fun p => p (IsLocalRing.closedPoint (X.presheaf.stalk x))) (h x)
+    let c := IsLocalRing.closedPoint (X.presheaf.stalk x)
+    have hc : X.fromSpecStalk x c = x := Scheme.fromSpecStalk_closedPoint
+    have he : f (X.fromSpecStalk x c) = g (X.fromSpecStalk x c) :=
+      congrArg (fun p : Spec (X.presheaf.stalk x) ⟶ Y => p c) (h x)
+    rwa [hc] at he
   apply Scheme.Hom.ext (TopCat.ext hb)
   intro U
   apply CommRingCat.hom_ext
@@ -31,9 +33,10 @@ lemma detect {f g : X ⟶ Y}
   have heq (i : (g ⁻¹ᵁ U) ⟶ (f ⁻¹ᵁ U)) :
       (f.app U ≫ X.presheaf.map i.op) ≫ X.presheaf.germ (g ⁻¹ᵁ U) x hx =
       g.app U ≫ X.presheaf.germ (g ⁻¹ᵁ U) x hx := by
-    rw [Category.assoc, TopCat.Presheaf.germ_res, ← Scheme.Hom.germ_stalkMap,
+    rw [Category.assoc, TopCat.Presheaf.germ_res]
+    erw [← Scheme.Hom.germ_stalkMap,
       ← Scheme.Hom.germ_stalkMap, hs, ← Category.assoc]
-    simp only [TopCat.Presheaf.stalkCongr_hom, TopCat.Presheaf.germ_stalkSpecializes]
+    erw [TopCat.Presheaf.stalkCongr_hom, TopCat.Presheaf.germ_stalkSpecializes]
   exact DFunLike.congr_fun (CommRingCat.hom_ext_iff.mp
     (heq (homOfLE (show g ⁻¹ᵁ U ≤ f ⁻¹ᵁ U from fun z hz =>
       show f z ∈ U from (hb z).symm ▸ (show g z ∈ U from hz))))) s
@@ -51,7 +54,6 @@ lemma monoTest (f : X ⟶ Y) : Mono f ↔ ∀ (R : CommRingCat.{u}) [IsLocalRing
     apply h (Z.presheaf.stalk z)
     simp only [onPoints, Category.assoc, e]
 
-set_option backward.isDefEq.respectTransparency false in
 lemma localInverse (f : X ⟶ Y) [IsLocallyNoetherian Y] [LocallyOfFiniteType f]
     [Mono f] (h : ∀ (R : CommRingCat.{u}) [IsLocalRing R],
       Function.Surjective (onPoints f R)) : IsIso f := by
@@ -66,17 +68,18 @@ lemma localInverse (f : X ⟶ Y) [IsLocallyNoetherian Y] [LocallyOfFiniteType f]
     intro y _
     exact TopologicalSpace.Opens.mem_iSup.mpr ⟨y,hu y⟩
   let W := Y.openCoverOfIsOpenCover U hU
-  have compat (i j : W.I₀) : pullback.fst (W.f i) (W.f j) ≫ s i =
-      pullback.snd (W.f i) (W.f j) ≫ s j := by
-    rw [← cancel_mono f, Category.assoc, Category.assoc, hs, hs]
+  let a : ∀ i : W.I₀, W.X i ⟶ X := fun i => s i
+  have ha (i : W.I₀) : a i ≫ f = W.f i := hs i
+  have compat (i j : W.I₀) : pullback.fst (W.f i) (W.f j) ≫ a i =
+      pullback.snd (W.f i) (W.f j) ≫ a j := by
+    rw [← cancel_mono f, Category.assoc, Category.assoc, ha, ha]
     exact pullback.condition
-  let t := W.glueMorphisms s compat
+  let t := W.glueMorphisms a compat
   have ht : t ≫ f = 𝟙 Y := by
     apply W.hom_ext
     intro i
     unfold t
-    rw [← Category.assoc, W.ι_glueMorphisms, hs, Category.comp_id]
-    rfl
+    rw [← Category.assoc, W.ι_glueMorphisms, ha, Category.comp_id]
   exact ⟨t, (cancel_mono f).mp (by simp [ht]), ht⟩
 
 end LocalTests

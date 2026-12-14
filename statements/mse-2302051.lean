@@ -19,7 +19,7 @@ universe u
 noncomputable def onPoints {X Y : Scheme.{u}} (f : X ⟶ Y) (R : CommRingCat.{u}) :
     (Spec R ⟶ X) → (Spec R ⟶ Y) := fun p => p ≫ f
 
-theorem main {X Y : Scheme.{u}} (f : X ⟶ Y) :
+theorem main : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y),
     (∀ g : X ⟶ Y, f = g ↔ ∀ (R : CommRingCat.{u}) [IsLocalRing R],
       onPoints f R = onPoints g R) ∧
     (Mono f ↔ ∀ (R : CommRingCat.{u}) [IsLocalRing R],
