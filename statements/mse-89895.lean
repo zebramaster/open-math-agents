@@ -35,10 +35,10 @@ def panels (v : ℕ → E) (φ : ℝ → ℝ) (a : ℝ) :=
 
 /-- A profile with a strict supporting line at each parameter, e.g. t ↦ t².
 The data may be arbitrary above this profile away from the vertices. -/
-theorem main (v : ℕ → E) (D : Set E) (f : E → ℝ → ℝ) (φ m : ℝ → ℝ)
+theorem main : ∀ (v : ℕ → E) (D : Set E) (f : E → ℝ → ℝ) (φ m : ℝ → ℝ)
     (hv : vertices v) (hd : range v ⊆ D) (hk : D ⊆ baseHull v)
     (hs : ∀ a t, t ≠ a → φ a + m a * (t-a) < φ t)
-    (hf : ∀ x ∈ D, ∀ t, φ t ≤ f x t) (he : ∀ i t, f (v i) t = φ t) :
+    (hf : ∀ x ∈ D, ∀ t, φ t ≤ f x t) (he : ∀ i t, f (v i) t = φ t),
     biEpi D f = closure (convexHull ℝ (epi D f)) ∧
     (∀ z, z ∈ biEpi D f ↔ z.1 ∈ baseHull v ∧ φ z.2.1 ≤ z.2.2) ∧
     (∀ a, vertices (fun i => (v i, a, φ a)) ∧

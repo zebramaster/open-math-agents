@@ -77,7 +77,7 @@ lemma example_vertices : vertices unitSeq := by
 end PanelProof
 open PanelProof
 
-theorem OMA.solution : type_of% @OMA.S_mse_89895.main := by
+private theorem panelResult : type_of% @OMA.S_mse_89895.main := by
   intro E _ _ v D f φ m hv hd hk hs hf he
   have support (a : ℝ) (x : E) (h : x ∈ D) (t : ℝ) :
       m a*t + (φ a - m a*a) ≤ f x t := by
@@ -140,8 +140,10 @@ theorem OMA.solution : type_of% @OMA.S_mse_89895.main := by
 example (a : ℝ) :
     {z | z ∈ biEpi (range unitSeq) (fun _ t => t^2) ∧
       z.2.2 = a^2 + 2*a*(z.2.1-a)} = panels unitSeq (fun t => t^2) a := by
-  exact ((OMA.solution unitSeq (range unitSeq) (fun _ t => t^2) (fun t => t^2)
+  exact ((panelResult unitSeq (range unitSeq) (fun _ t => t^2) (fun t => t^2)
     (fun a => 2*a) example_vertices (Subset.refl _)
     (fun _ h => subset_closure (subset_convexHull ℝ _ h))
     (by intro a t ht; nlinarith [sq_pos_of_ne_zero (sub_ne_zero.mpr ht)])
     (by intros; exact le_rfl) (by intros; rfl)).2.2.1 a).2
+
+theorem OMA.solution : type_of% @OMA.S_mse_89895.main := panelResult
