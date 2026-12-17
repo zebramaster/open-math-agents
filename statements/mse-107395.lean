@@ -40,7 +40,7 @@ def repair (e : Addr m) (y : Word m) : Word m :=
 /-- For each fixed erased address the code, flip location and filler
 give a unique decomposition of every received word. A competing encoder
 need not be linear and need only handle that one fixed erased address. -/
-theorem main (m : ℕ) (e : Addr m) :
+theorem main : ∀ (m : ℕ) (e : Addr m),
     (∀ (x : Code m) (i : Addr m) (fill : Bit),
       repair e (receive e x.val i fill) = x.val) ∧
     Function.Bijective (fun t : Code m × Addr m × Bit =>

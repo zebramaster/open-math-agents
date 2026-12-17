@@ -127,7 +127,7 @@ lemma packing (e : Addr m) (M : Type) [Fintype M] (enc : M → Word m) (dec : Wo
 end ShortCode
 open ShortCode
 
-theorem OMA.solution : type_of% OMA.S_mse_107395.main := by
+theorem OMA.solution : type_of% @OMA.S_mse_107395.main := by
   intro m e
   refine ⟨recover e, bij e, capacity e, packing e, ?_⟩
   apply Nat.mul_right_cancel (show 0 < 2^(5+1) by norm_num)
