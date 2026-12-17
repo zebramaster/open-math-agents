@@ -25,10 +25,10 @@ abbrev rationalMaps (S Z : C) :=
 
 /-- The product survives localization although each factor dies.
 Consequently no fixed source represents the indicated sets of maps. -/
-theorem main (S : C) (X : ℕ → C) [HasProduct X] (L : C ⥤ C)
+theorem main : ∀ (S : C) (X : ℕ → C) [HasProduct X] (L : C ⥤ C)
     (cyclic : ∀ n, (S ⟶ X n) ≃+ ZMod (n+2))
     (acyclic : ∀ n, IsZero (L.obj (X n)))
-    (rational : ∀ Z, Nonempty (rationalMaps S Z ↪ rationalMaps S (L.obj Z))) :
+    (rational : ∀ Z, Nonempty (rationalMaps S Z ↪ rationalMaps S (L.obj Z))),
     Nontrivial (rationalMaps S (∏ᶜ X)) ∧
     ¬ IsZero (L.obj (∏ᶜ X)) ∧
     (¬ ∃ Y : C, ∀ Z : C, Nonempty ((Y ⟶ Z) ≃ (S ⟶ L.obj Z))) ∧
