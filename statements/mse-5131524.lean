@@ -52,7 +52,7 @@ open Classical in
 exactly that many *existing* terms. If the rational locus is infinite there is
 no uniform prime separating it. Marking points changes no local count or
 partial product, whereas the proposed +1 operation strictly increases it. -/
-theorem main (a b : ℚ) (S : Finset (ℚ × ℚ)) (hS : (S : Set (ℚ × ℚ)) ⊆ curve a b) :
+theorem main : ∀ (a b : ℚ) (S : Finset (ℚ × ℚ)) (hS : (S : Set (ℚ × ℚ)) ⊆ curve a b),
     (∀ᶠ p in large, marked S p ⊆ affine a b p ∧
       (marked S p).card = S.card ∧
       count a b p = (affine a b p \ marked S p).card + 1 + S.card) ∧

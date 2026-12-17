@@ -79,7 +79,7 @@ lemma distinguish (S : Finset (ℚ × ℚ)) :
 end ReductionProof
 open ReductionProof
 
-theorem OMA.solution : type_of% OMA.S_mse_5131524.main := by
+theorem OMA.solution : type_of% @OMA.S_mse_5131524.main := by
   classical
   intro a b S hS
   refine ⟨?_, ?_, ?_⟩
