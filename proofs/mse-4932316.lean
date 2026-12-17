@@ -237,7 +237,7 @@ lemma spindle : 4 ≤ chromatic 2 := by
 end UnitColors
 open UnitColors
 
-theorem OMA.solution : type_of% OMA.S_mse_4932316.main := by
+theorem OMA.solution : type_of% @OMA.S_mse_4932316.main := by
   refine ⟨spec, ?_, lineColor, spindle, ?_, seven⟩
   · apply le_antisymm
     · exact (spec 0 1).mpr ⟨fun _ => 0, fun x y h => by simp [distSq] at h⟩
