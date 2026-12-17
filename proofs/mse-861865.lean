@@ -157,7 +157,7 @@ lemma lower (n k : ℕ) (hn : 3 ≤ n) (hk : k = 1 ∨ k = 2)
 end Guards
 open Guards
 
-theorem OMA.solution : type_of% OMA.S_mse_861865.main := by
+theorem OMA.solution : type_of% @OMA.S_mse_861865.main := by
   refine ⟨upper, ?_⟩
   intro n hn
   obtain ⟨F,hF,h⟩ := chain n hn
