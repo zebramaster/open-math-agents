@@ -51,7 +51,7 @@ end
 end CollisionProof
 open CollisionProof
 
-theorem OMA.solution : type_of% OMA.S_mse_3477463.main := by
+theorem OMA.solution : type_of% @OMA.S_mse_3477463.main := by
   intro p hp
   let e := Real.sqrt (1+p^2)
   have he : 0 < e := by unfold e; positivity
