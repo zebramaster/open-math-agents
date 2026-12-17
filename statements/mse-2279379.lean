@@ -19,7 +19,7 @@ def odds (x n : ℕ) : ℕ :=
   ((Finset.range n).filter fun i => (step^[i]) x % 2 = 1).card
 
 /-- Two unconditional alternatives for every positive closed orbit. -/
-theorem main (x n : ℕ) (hx : 0 < x) (hn : 0 < n) (hc : (step^[n]) x = x) :
+theorem main : ∀ (x n : ℕ) (hx : 0 < x) (hn : 0 < n) (hc : (step^[n]) x = x),
     ((∃ i < n, (step^[i]) x < 2^71) ∨
       (72057431991 ≤ odds x n ∧ 186265759595 ≤ n)) ∧
     ((∃ i < n, (step^[i]) x < 2^100) ∨

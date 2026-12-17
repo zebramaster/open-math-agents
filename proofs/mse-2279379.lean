@@ -112,7 +112,7 @@ lemma bound (x n M a b c d : ℕ) (hn : 0 < n) (hc : (step^[n]) x = x)
 end CycleBound
 open CycleBound
 
-theorem OMA.solution : type_of% OMA.S_mse_2279379.main := by
+theorem OMA.solution : type_of% @OMA.S_mse_2279379.main := by
   intro x n _hx hn hc
   obtain ⟨h1,h2,h3,h4⟩ := logs
   constructor
