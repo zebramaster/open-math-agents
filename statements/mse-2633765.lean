@@ -19,11 +19,12 @@ open Set Topology
 
 namespace OMA.S_mse_2633765
 
-theorem main {B M P ι : Type*} [TopologicalSpace B] [MetricSpace M] [TopologicalSpace P]
+theorem main :
+    ∀ {B M P ι : Type*} [TopologicalSpace B] [MetricSpace M] [TopologicalSpace P]
     {X : ι → Type*} [∀ i, TopologicalSpace (X i)]
     (F : P → C(B, M)) (hinj : Function.Injective F)
     (heval : ∀ b, Continuous (fun p => F p b))
-    (c : ∀ i, C(X i, B)) (hd : Dense (⋃ i, Set.range (c i))) :
+    (c : ∀ i, C(X i, B)) (_hd : Dense (⋃ i, Set.range (c i))),
     DiscreteTopology P ↔ LocallyConnectedSpace P ∧
       ∀ i, ∀ p : P, ∃ U ∈ 𝓝 p, ((fun q => (F q).comp (c i)) '' U).Countable := by
   sorry
