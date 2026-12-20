@@ -3,8 +3,8 @@ import OMAReductions.R_oeis_a109812_R1_H2_R1
 -- SPDX-License-Identifier: Apache-2.0
 -- Adapted from the greedy-prefix lemmas by @JohannesDav and the mask-chain
 -- proof by @Zamirk (assisted by Codex), for the statement by @Dugongue.
--- https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/oeis-a109812.R2.lean
--- https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/oeis-a109812.R2.H2.lean
+-- https://github.com/lefttosolve2/open-math-agents/blob/4fb528ac595d1fc118f1dc4a7e01c74d5e033fc6/reductions/oeis-a109812.R2.lean
+-- https://github.com/lefttosolve2/open-math-agents/blob/4fb528ac595d1fc118f1dc4a7e01c74d5e033fc6/proofs/oeis-a109812.R2.H2.lean
 -- This version isolates the finite ordering and residue conditions on one
 -- chain. Position indices are one-based as required by the sparse criterion.
 namespace MaskChain
@@ -278,9 +278,10 @@ theorem chain {n r s : ℕ} (h : r < s) (hs : s < n) :
     unfold X
     omega
 
-
 end MaskChain
 
+-- A successor of 2^n - 2^r has no bits in [r,n). Its residue is thus
+-- below 2^r, while removing another bit strictly decreases the successor.
 open MaskChain in
 theorem OMA.solution : OMA.R_oeis_a109812_R1_H2_R1.H2 := by
   intro n
